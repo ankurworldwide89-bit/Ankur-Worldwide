@@ -16,7 +16,7 @@ export default function GlobalNotFound() {
       <body className="min-h-screen bg-bg font-body text-fg antialiased">
         <header className="mx-auto max-w-7xl px-6 py-6 md:px-10">
           <a href="/">
-            <Logo className="h-4 w-auto" />
+            <Logo className="h-11 w-auto" />
           </a>
         </header>
         <main className="mx-auto max-w-7xl px-6 pb-24 pt-20 md:px-10 md:pt-32">

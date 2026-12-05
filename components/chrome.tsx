@@ -22,7 +22,7 @@ export function Nav({ lang, t }: Props) {
     <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/85 backdrop-blur-md">
       <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 sm:px-6 md:px-10">
         <Link href={href(lang, "/")} dir="ltr" className="shrink-0">
-          <Logo className="h-2.5 w-auto sm:h-3.5 md:h-4" />
+          <Logo className="h-9 w-auto sm:h-10 md:h-11" />
         </Link>
         <div className="flex items-center gap-2 sm:gap-4 lg:gap-7">
           <nav aria-label={t.nav.menu} className="hidden items-center gap-7 text-sm font-semibold lg:flex">
@@ -64,7 +64,7 @@ export function Footer({ lang, t }: Props) {
       <div className="jaali" aria-hidden="true" />
       <div className="mx-auto grid max-w-7xl gap-12 px-6 pb-10 pt-20 md:grid-cols-12 md:px-10">
         <div className="md:col-span-5">
-          <Logo className="h-4 w-auto" />
+          <Logo className="h-14 w-auto" />
           <p className="display mt-8 max-w-sm text-3xl text-muted">
             {t.footer.tagline.a} <span className="gilt">{t.footer.tagline.b}</span>
           </p>
