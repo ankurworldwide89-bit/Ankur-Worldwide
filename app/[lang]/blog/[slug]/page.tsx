@@ -4,6 +4,8 @@ import { Button, JsonLd } from "@/components/ui";
 import { company } from "@/content/company";
 import { Markdown } from "@/lib/markdown";
 import { formatDate, getPosts } from "@/lib/posts";
+import en from "@/content/i18n/en";
+import { breadcrumbs, logoUrl, ogImage, seo } from "@/lib/seo";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -23,7 +25,15 @@ async function load({ params }: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const p = await load(props);
-  return { title: p.title, description: p.excerpt, alternates: { canonical: `/blog/${p.slug}` }, openGraph: { type: "article", publishedTime: p.published_at } };
+  return seo({
+    lang: "en",
+    path: `/blog/${p.slug}`,
+    title: p.title,
+    description: p.excerpt,
+    homeTitle: en.meta.title,
+    translated: false,
+    article: { publishedTime: p.published_at, modifiedTime: p.updated_at },
+  });
 }
 
 export default async function BlogPost(props: Props) {
@@ -46,8 +56,11 @@ export default async function BlogPost(props: Props) {
       <div className="mt-16 rounded-[2rem] border border-line bg-surface p-8">
         <p className="display text-3xl">Looking for a supplier?</p>
         <p className="mt-3 text-muted">Tell us the product, quantity and destination country.</p>
-        <div className="mt-6">
+        <div className="mt-6 flex flex-wrap gap-4">
           <Button href="/contact">Send an inquiry</Button>
+          <Button href="/products" variant="ghost">
+            See our products
+          </Button>
         </div>
       </div>
       <JsonLd
@@ -59,9 +72,19 @@ export default async function BlogPost(props: Props) {
           datePublished: p.published_at,
           dateModified: p.updated_at,
           url: `${company.url}/blog/${p.slug}`,
-          author: { "@type": "Organization", name: company.name },
-          publisher: { "@type": "Organization", name: company.name },
+          mainEntityOfPage: `${company.url}/blog/${p.slug}`,
+          inLanguage: "en",
+          image: `${company.url}${ogImage.url}`,
+          author: { "@type": "Organization", "@id": `${company.url}/#organization`, name: company.name, url: company.url },
+          publisher: { "@type": "Organization", "@id": `${company.url}/#organization`, name: company.name, logo: { "@type": "ImageObject", url: logoUrl } },
         }}
+      />
+      <JsonLd
+        data={breadcrumbs([
+          ["Home", "/"],
+          ["Blog", "/blog"],
+          [p.title, `/blog/${p.slug}`],
+        ])}
       />
     </article>
   );

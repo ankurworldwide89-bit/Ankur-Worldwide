@@ -3,9 +3,22 @@ import type { Dict } from "./en";
 // German. Translated from en.ts; not yet reviewed by a native speaker.
 const de: Dict = {
   meta: {
-    title: "Ankur Worldwide — Exporteur von Räucherstäbchen, Indien",
+    title: "Exporteur von Räucherstäbchen und Dhoop, Indien — Ankur Worldwide",
     description:
-      "Ankur Worldwide ist die vierte Generation einer Händlerfamilie aus Gujarat und exportiert in Gujarat, Indien, hergestellte Räucherstäbchen an Käufer in aller Welt.",
+      "Räucherstäbchen (Agarbatti) und Dhoop im Großhandel aus Gujarat, Indien: über 30 Düfte, Exportverpackung, weltweiter Versand an Importeure und Händler.",
+  },
+  // Search titles and descriptions for product pages, keyed by product address.
+  productMeta: {
+    "incense-sticks": {
+      title: "Räucherstäbchen (Agarbatti) im Großhandel aus Indien",
+      description:
+        "Agarbatti-Exporteur aus Gujarat, Indien: über 30 Düfte, Packungen von 15 g bis 400 g und 19-Zoll-Langstäbchen, für Importeure und Händler. HS 3307.41.",
+    },
+    dhoop: {
+      title: "Exporteur von Dhoop-Schälchen und Dhoop-Stäbchen, Indien",
+      description:
+        "Dhoop-Schälchen und bambusfreie Dhoop-Stäbchen aus Gujarat, Indien, für den Export: Schachteln mit 12 Schälchen und 100-g-Gläser, Düfte wie Kasturi, Sandal und Guggal. Angebot auf Anfrage.",
+    },
   },
   region: "Gujarat, Indien",
   hours: "Rund um die Uhr, an jedem Tag, für Bestellungen und Anfragen erreichbar",
@@ -113,8 +126,9 @@ const de: Dict = {
     ],
   },
   productsPage: {
-    title: "Produkte",
-    description: "Räucherstäbchen und Dhoop, hergestellt in Gujarat, Indien, und exportiert von Ankur Worldwide.",
+    title: "Räucherstäbchen und Dhoop für den Export",
+    description:
+      "Agarbatti und Dhoop aus Gujarat, Indien, für den Export: über 30 Düfte in Beuteln, Zip-Beuteln, Schachteln und Gläsern. Fragen Sie ein Angebot an.",
     h: { a: "Was wir", b: "exportieren." },
     intro: "Wir führen ein Produkt erst auf, wenn wir es liefern können. Der Katalog wird wachsen.",
     more: {

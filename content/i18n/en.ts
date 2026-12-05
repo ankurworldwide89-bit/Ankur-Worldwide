@@ -3,10 +3,23 @@
 // Rule for every language: confirmed facts and commitments only. Do not add claims while translating.
 const en = {
   meta: {
-    title: "Ankur Worldwide — Incense Sticks Exporter, India",
+    title: "Incense Sticks and Dhoop Exporter, India — Ankur Worldwide",
     description:
-      "Ankur Worldwide is the fourth generation of a Gujarat trading family, exporting incense sticks made in Gujarat, India, to buyers worldwide.",
+      "Wholesale incense sticks (agarbatti) and dhoop from Gujarat, India: more than 30 fragrances, export packs, shipped worldwide to importers and distributors.",
   },
+  // Search titles and descriptions for product pages, keyed by product address.
+  productMeta: {
+    "incense-sticks": {
+      title: "Wholesale Incense Sticks (Agarbatti) from India",
+      description:
+        "Agarbatti exporter from Gujarat, India: more than 30 fragrances, 15 g to 400 g packs and 19 inch long sticks, for importers and distributors. HS 3307.41.",
+    },
+    dhoop: {
+      title: "Dhoop Cups and Dhoop Sticks Exporter, India",
+      description:
+        "Bamboo-free dhoop cups and dhoop sticks from Gujarat, India, for export: boxes of 12 cups and 100 g jars in Kasturi, Sandal, Guggal and more. Ask for a quote.",
+    },
+  } as Record<string, { title: string; description: string }>,
   region: "Gujarat, India",
   hours: "Open 24 hours, every day, for orders and inquiries",
   nav: {
@@ -113,8 +126,9 @@ const en = {
     ],
   },
   productsPage: {
-    title: "Products",
-    description: "Incense sticks and dhoop made in Gujarat, India, and exported by Ankur Worldwide.",
+    title: "Incense Sticks and Dhoop for Export",
+    description:
+      "Agarbatti and dhoop made in Gujarat, India, for export: more than 30 fragrances in pouches, zipper packs, boxes and jars. Ask for a quote.",
     h: { a: "What we", b: "export." },
     intro: "We list a product only when we are ready to supply it. The catalogue will grow.",
     more: {

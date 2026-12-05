@@ -4,7 +4,8 @@ import { Footer, Nav } from "@/components/chrome";
 import { JsonLd } from "@/components/ui";
 import { company } from "@/content/company";
 import { dict } from "@/content/i18n";
-import { isLocale, isRtl, locales } from "@/lib/i18n";
+import { href, isLocale, isRtl, locales } from "@/lib/i18n";
+import { logoUrl, ogImage } from "@/lib/seo";
 import { fontClasses } from "../fonts";
 import "../globals.css";
 import "../scroll-effects.css";
@@ -23,7 +24,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     metadataBase: new URL(company.url),
     title: { default: t.meta.title, template: "%s — Ankur Worldwide" },
     description: t.meta.description,
-    openGraph: { siteName: company.name, type: "website", locale: lang },
+    // Fallbacks for pages that do not call seo() (only the admin page).
+    openGraph: { siteName: company.name, type: "website", images: [ogImage] },
+    twitter: { card: "summary_large_image", images: [ogImage.url] },
   };
 }
 
@@ -46,12 +49,45 @@ export default async function RootLayout({ children, params }: Props) {
         <JsonLd
           data={{
             "@context": "https://schema.org",
-            "@type": "Organization",
-            name: company.name,
-            url: company.url,
-            email: company.email,
-            telephone: company.phone,
-            address: { "@type": "PostalAddress", addressRegion: "Gujarat", addressCountry: "IN" },
+            "@graph": [
+              {
+                "@type": "Organization",
+                "@id": `${company.url}/#organization`,
+                name: company.name,
+                url: company.url,
+                logo: logoUrl,
+                image: `${company.url}${ogImage.url}`,
+                description: t.meta.description,
+                email: company.email,
+                telephone: company.phone,
+                // Address as on the DGFT IEC certificate (content/company.ts).
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: "First Floor, 101, Raj Apartment, City Survey No 2250",
+                  addressLocality: "Bagasara",
+                  addressRegion: "Gujarat",
+                  postalCode: "365440",
+                  addressCountry: "IN",
+                },
+                areaServed: "Worldwide",
+                knowsAbout: ["Incense sticks", "Agarbatti", "Dhoop", "Export from India"],
+                contactPoint: {
+                  "@type": "ContactPoint",
+                  contactType: "sales",
+                  email: company.email,
+                  telephone: company.phone,
+                  areaServed: "Worldwide",
+                },
+              },
+              {
+                "@type": "WebSite",
+                "@id": `${company.url}/#website`,
+                name: company.name,
+                url: `${company.url}${href(lang, "/") === "/" ? "" : href(lang, "/")}`,
+                inLanguage: lang,
+                publisher: { "@id": `${company.url}/#organization` },
+              },
+            ],
           }}
         />
       </body>

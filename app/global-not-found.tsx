@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Logo } from "@/components/Logo";
 import { Button, Gilt } from "@/components/ui";
+import { company } from "@/content/company";
 import en from "@/content/i18n/en";
 import { fontClasses } from "./fonts";
 import "./globals.css";
 
-export const metadata: Metadata = { title: "Page not found — Ankur Worldwide", robots: { index: false } };
+export const metadata: Metadata = { metadataBase: new URL(company.url), title: "Page not found — Ankur Worldwide", robots: { index: false } };
 
 // The 404 page for any address that matches no page. It is a complete document of its own (no layout),
 // built once as a static file so the strict security policy can allow its scripts. English only.

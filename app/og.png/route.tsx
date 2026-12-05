@@ -1,11 +1,12 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Ankur Worldwide — From one shop counter to the world.";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+// Link-preview image (1200 x 630) for every page; lib/seo.ts points to it.
+// A plain route rather than the opengraph-image file convention, which only reaches the root segment here
+// (the layout lives under [lang]). Built once at build time. Same wordmark treatment as components/Logo.tsx.
+export const dynamic = "force-static";
+const size = { width: 1200, height: 630 };
 
-// Built once at build time. Uses the same wordmark treatment as components/Logo.tsx.
-export default function OgImage() {
+export function GET() {
   return new ImageResponse(
     (
       <div
@@ -28,7 +29,7 @@ export default function OgImage() {
           From one shop counter to the world.
         </div>
         <div style={{ display: "flex", fontSize: 24, letterSpacing: 6, color: "#d4a24c" }}>
-          IMPORT · EXPORT · GUJARAT, INDIA
+          INCENSE STICKS · DHOOP · EXPORTED FROM GUJARAT, INDIA
         </div>
       </div>
     ),

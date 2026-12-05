@@ -3,9 +3,22 @@ import type { Dict } from "./en";
 // French. Translated from en.ts; not yet reviewed by a native speaker.
 const fr: Dict = {
   meta: {
-    title: "Ankur Worldwide — Exportateur de bâtons d'encens, Inde",
+    title: "Exportateur de bâtons d'encens et dhoop, Inde — Ankur Worldwide",
     description:
-      "Ankur Worldwide est la quatrième génération d'une famille de commerçants du Gujarat et exporte des bâtons d'encens fabriqués au Gujarat, en Inde, vers des acheteurs du monde entier.",
+      "Bâtons d'encens (agarbatti) et dhoop en gros depuis le Gujarat, en Inde : plus de 30 parfums, emballages export, expédiés aux importateurs et distributeurs du monde entier.",
+  },
+  // Search titles and descriptions for product pages, keyed by product address.
+  productMeta: {
+    "incense-sticks": {
+      title: "Bâtons d'encens (agarbatti) en gros depuis l'Inde",
+      description:
+        "Exportateur d'agarbatti du Gujarat, en Inde : plus de 30 parfums, sachets de 15 g à 400 g et bâtons longs de 19 pouces, pour importateurs et distributeurs. SH 3307.41.",
+    },
+    dhoop: {
+      title: "Exportateur de coupelles et bâtonnets de dhoop, Inde",
+      description:
+        "Coupelles et bâtonnets de dhoop sans bambou du Gujarat, en Inde, pour l'export : boîtes de 12 coupelles et pots de 100 g, parfums Kasturi, Sandal, Guggal et plus. Devis sur demande.",
+    },
   },
   region: "Gujarat, Inde",
   hours: "Ouvert 24 heures sur 24, tous les jours, pour les commandes et les demandes",
@@ -113,8 +126,9 @@ const fr: Dict = {
     ],
   },
   productsPage: {
-    title: "Produits",
-    description: "Bâtons d'encens et dhoop fabriqués au Gujarat, en Inde, et exportés par Ankur Worldwide.",
+    title: "Bâtons d'encens et dhoop pour l'export",
+    description:
+      "Agarbatti et dhoop fabriqués au Gujarat, en Inde, pour l'export : plus de 30 parfums en sachets, sachets zippés, boîtes et pots. Demandez un devis.",
     h: { a: "Ce que nous", b: "exportons." },
     intro: "Nous n'affichons un produit que lorsque nous sommes prêts à le fournir. Le catalogue va s'étoffer.",
     more: {

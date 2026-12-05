@@ -8,8 +8,8 @@ import { type LangParams, page } from "@/content/i18n";
 import { products } from "@/content/products";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  const { alt } = await page(params);
-  return { alternates: alt("/") };
+  const { t, meta } = await page(params);
+  return meta("/", undefined, t.meta.description);
 }
 
 // Every statement on this page is either an owner-confirmed fact or a commitment about how we work.

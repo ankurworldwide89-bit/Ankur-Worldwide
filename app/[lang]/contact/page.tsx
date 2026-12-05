@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import { InquiryForm } from "@/components/InquiryForm";
-import { Gilt, PageHeader } from "@/components/ui";
+import { Gilt, JsonLd, PageHeader } from "@/components/ui";
 import { company } from "@/content/company";
 import { type LangParams, page } from "@/content/i18n";
+import { breadcrumbs } from "@/lib/seo";
 import { products } from "@/content/products";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  const { t, alt } = await page(params);
-  return { title: t.contact.title, description: t.contact.description, alternates: alt("/contact") };
+  const { t, meta } = await page(params);
+  return meta("/contact", t.contact.title, t.contact.description);
 }
 
 const whatsapp = `https://wa.me/${company.phone.slice(1)}`;
 
 export default async function Contact({ params }: LangParams) {
-  const { t } = await page(params);
+  const { t, L } = await page(params);
   const c = t.contact;
   const rows = [
     [c.email, company.email, `mailto:${company.email}`],
@@ -60,6 +61,7 @@ export default async function Contact({ params }: LangParams) {
           </p>
         </aside>
       </div>
+      <JsonLd data={breadcrumbs([[t.nav.home, L("/")], [t.nav.contact, L("/contact")]])} />
     </>
   );
 }

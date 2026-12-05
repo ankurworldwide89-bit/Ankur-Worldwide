@@ -7,6 +7,7 @@ import { company } from "@/content/company";
 import { page } from "@/content/i18n";
 import { products } from "@/content/products";
 import { locales } from "@/lib/i18n";
+import { breadcrumbs } from "@/lib/seo";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -30,9 +31,10 @@ async function load({ params }: Props) {
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const { p, role, t, alt } = await load(props);
+  const { p, role, t, meta } = await load(props);
   const local = p.localName ? ` (${p.localName})` : "";
-  return { title: `${p.name}${local} ${role}, ${t.product.india}`, description: p.summary, alternates: alt(`/products/${p.slug}`) };
+  const m = t.productMeta[p.slug];
+  return meta(`/products/${p.slug}`, m?.title ?? `${p.name}${local} ${role}, ${t.product.india}`, m?.description ?? p.summary);
 }
 
 export default async function ProductPage(props: Props) {
@@ -143,21 +145,19 @@ export default async function ProductPage(props: Props) {
           alternateName: p.localName,
           description: p.summary,
           url,
+          category: "Incense",
           brand: { "@type": "Brand", name: company.name },
-          ...(p.manufacturedInHouse && { manufacturer: { "@type": "Organization", name: company.name } }),
-          countryOfOrigin: "India",
+          ...(p.manufacturedInHouse && { manufacturer: { "@id": `${company.url}/#organization` } }),
+          countryOfOrigin: { "@type": "Country", name: "India" },
+          additionalProperty: specs.map(([name, value]) => ({ "@type": "PropertyValue", name, value })),
         }}
       />
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: t.nav.home, item: `${company.url}${L("/")}` },
-            { "@type": "ListItem", position: 2, name: t.nav.products, item: `${company.url}${L("/products")}` },
-            { "@type": "ListItem", position: 3, name: p.name, item: url },
-          ],
-        }}
+        data={breadcrumbs([
+          [t.nav.home, L("/")],
+          [t.nav.products, L("/products")],
+          [p.name, L(`/products/${p.slug}`)],
+        ])}
       />
     </>
   );

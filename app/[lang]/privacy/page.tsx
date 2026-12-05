@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
+import en from "@/content/i18n/en";
+import { seo } from "@/lib/seo";
 import { Legal } from "@/components/Legal";
 import { company } from "@/content/company";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = seo({
+  lang: "en",
+  path: "/privacy",
   title: "Privacy Policy",
   description: "What personal data Ankur Worldwide collects through this website, why, and your rights.",
-  alternates: { canonical: "/privacy" },
-};
+  homeTitle: en.meta.title,
+  translated: false,
+});
 
 // DRAFT for the owner's lawyer. Written for India's DPDP Act 2023 and EU/UK GDPR.
 // Legal text exists in English only, so this page is built for English alone.

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { alternates, href, isLocale, type Locale } from "@/lib/i18n";
+import { seo } from "@/lib/seo";
 import ar from "./ar";
 import de from "./de";
 import en, { type Dict } from "./en";
@@ -24,5 +25,8 @@ export async function page(params: Promise<{ lang: string }>) {
     t: all[lang],
     L: (path: string) => href(lang, path),
     alt: (path: string) => alternates(lang, path),
+    // Full search and link-preview metadata for a page that exists in every language.
+    meta: (path: string, title: string | undefined, description: string) =>
+      seo({ lang, path, title, description, homeTitle: all[lang].meta.title }),
   };
 }

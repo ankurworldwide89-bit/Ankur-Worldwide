@@ -3,9 +3,22 @@ import type { Dict } from "./en";
 // Portuguese. Translated from en.ts; not yet reviewed by a native speaker.
 const pt: Dict = {
   meta: {
-    title: "Ankur Worldwide — Exportador de varetas de incenso, Índia",
+    title: "Exportador de varetas de incenso e dhoop, Índia — Ankur Worldwide",
     description:
-      "A Ankur Worldwide é a quarta geração de uma família de comerciantes de Gujarat e exporta varetas de incenso fabricadas em Gujarat, na Índia, para compradores de todo o mundo.",
+      "Varetas de incenso (agarbatti) e dhoop no atacado de Gujarat, Índia: mais de 30 fragrâncias, embalagens para exportação, envio a importadores e distribuidores no mundo todo.",
+  },
+  // Search titles and descriptions for product pages, keyed by product address.
+  productMeta: {
+    "incense-sticks": {
+      title: "Varetas de incenso (agarbatti) no atacado da Índia",
+      description:
+        "Exportador de agarbatti de Gujarat, Índia: mais de 30 fragrâncias, embalagens de 15 g a 400 g e varetas longas de 19 polegadas, para importadores e distribuidores. SH 3307.41.",
+    },
+    dhoop: {
+      title: "Exportador de copinhos e bastões de dhoop, Índia",
+      description:
+        "Copinhos de dhoop e bastões de dhoop sem bambu de Gujarat, Índia, para exportação: caixas com 12 copinhos e potes de 100 g, fragrâncias Kasturi, Sandal, Guggal e mais. Orçamento sob consulta.",
+    },
   },
   region: "Gujarat, Índia",
   hours: "Aberto 24 horas, todos os dias, para pedidos e consultas",
@@ -113,8 +126,9 @@ const pt: Dict = {
     ],
   },
   productsPage: {
-    title: "Produtos",
-    description: "Varetas de incenso e dhoop fabricados em Gujarat, na Índia, e exportados pela Ankur Worldwide.",
+    title: "Varetas de incenso e dhoop para exportação",
+    description:
+      "Agarbatti e dhoop fabricados em Gujarat, na Índia, para exportação: mais de 30 fragrâncias em saquinhos, saquinhos com zíper, caixas e potes. Peça um orçamento.",
     h: { a: "O que", b: "exportamos." },
     intro: "Só listamos um produto quando estamos prontos para fornecê-lo. O catálogo vai crescer.",
     more: {

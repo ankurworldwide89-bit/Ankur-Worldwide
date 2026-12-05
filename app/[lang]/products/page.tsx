@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IncenseBundle } from "@/components/art";
-import { Button, Gilt, PageHeader, Section } from "@/components/ui";
+import { Button, Gilt, JsonLd, PageHeader, Section } from "@/components/ui";
 import { type LangParams, page } from "@/content/i18n";
+import { breadcrumbs } from "@/lib/seo";
 import { products } from "@/content/products";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  const { t, alt } = await page(params);
-  return { title: t.productsPage.title, description: t.productsPage.description, alternates: alt("/products") };
+  const { t, meta } = await page(params);
+  return meta("/products", t.productsPage.title, t.productsPage.description);
 }
 
 export default async function Products({ params }: LangParams) {
@@ -51,6 +52,7 @@ export default async function Products({ params }: LangParams) {
       <Section tone="sand" eyebrow={pp.imports.eyebrow} title={<Gilt h={pp.imports.h} />}>
         <p className="reveal mt-8 max-w-xl text-lg leading-relaxed text-muted">{pp.imports.p}</p>
       </Section>
+      <JsonLd data={breadcrumbs([[t.nav.home, L("/")], [t.nav.products, L("/products")]])} />
     </>
   );
 }

@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
+import en from "@/content/i18n/en";
+import { seo } from "@/lib/seo";
 import Link from "next/link";
 import { Button, Gilt, PageHeader } from "@/components/ui";
 import { formatDate, getPosts } from "@/lib/posts";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = seo({
+  lang: "en",
+  path: "/blog",
   title: "Blog",
   description: "Notes from Ankur Worldwide on incense, fragrance and exporting from India.",
-  alternates: { canonical: "/blog" },
-};
+  homeTitle: en.meta.title,
+  translated: false,
+});
 
 // The blog is in English only.
 export const dynamicParams = false;

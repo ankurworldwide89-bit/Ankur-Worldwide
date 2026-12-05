@@ -3,8 +3,22 @@ import type { Dict } from "./en";
 // Chinese (Simplified). Translated from en.ts; not yet reviewed by a native speaker.
 const zh: Dict = {
   meta: {
-    title: "Ankur Worldwide — 印度线香出口商",
-    description: "Ankur Worldwide 是古吉拉特邦一个经商家族的第四代，向全球买家出口印度古吉拉特邦生产的线香。",
+    title: "印度线香和塔香出口商 — Ankur Worldwide",
+    description:
+      "来自印度古吉拉特邦的批发线香 (agarbatti) 和塔香 (dhoop)：30 多种香型，出口包装，发往全球进口商和经销商。",
+  },
+  // Search titles and descriptions for product pages, keyed by product address.
+  productMeta: {
+    "incense-sticks": {
+      title: "印度线香 (agarbatti) 批发出口",
+      description:
+        "印度古吉拉特邦线香出口商：30 多种香型，15 克至 400 克包装及 19 英寸长香，供应进口商和经销商。HS 编码 3307.41。",
+    },
+    dhoop: {
+      title: "印度杯形塔香和无竹芯香条出口商",
+      description:
+        "印度古吉拉特邦出口杯形塔香和无竹芯香条：每盒 12 杯、每罐 100 克，香型包括 Kasturi、Sandal、Guggal 等。欢迎询价。",
+    },
   },
   region: "印度古吉拉特邦",
   hours: "订单与询盘全天 24 小时受理，全年无休",
@@ -107,8 +121,9 @@ const zh: Dict = {
     ],
   },
   productsPage: {
-    title: "产品",
-    description: "印度古吉拉特邦生产、由 Ankur Worldwide 出口的线香和塔香。",
+    title: "出口线香和塔香",
+    description:
+      "印度古吉拉特邦生产的出口线香和塔香：30 多种香型，袋装、自封袋、盒装和罐装。欢迎询价。",
     h: { a: "我们", b: "出口的产品。" },
     intro: "只有在具备供货条件时，我们才会把产品列出来。产品目录会不断扩充。",
     more: { h: "更多产品即将上架。", p: "想找的产品不在列表里？请告诉我们，我们会如实告知能否供货。", cta: "咨询我们" },

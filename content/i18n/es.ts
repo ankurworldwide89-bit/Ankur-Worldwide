@@ -3,9 +3,22 @@ import type { Dict } from "./en";
 // Spanish. Translated from en.ts; not yet reviewed by a native speaker.
 const es: Dict = {
   meta: {
-    title: "Ankur Worldwide — Exportador de varillas de incienso, India",
+    title: "Exportador de varillas de incienso y dhoop, India — Ankur Worldwide",
     description:
-      "Ankur Worldwide es la cuarta generación de una familia de comerciantes de Gujarat y exporta varillas de incienso fabricadas en Gujarat, India, a compradores de todo el mundo.",
+      "Varillas de incienso (agarbatti) y dhoop al por mayor desde Gujarat, India: más de 30 fragancias, envases de exportación y envíos a importadores y distribuidores de todo el mundo.",
+  },
+  // Search titles and descriptions for product pages, keyed by product address.
+  productMeta: {
+    "incense-sticks": {
+      title: "Varillas de incienso (agarbatti) al por mayor desde India",
+      description:
+        "Exportador de agarbatti de Gujarat, India: más de 30 fragancias, paquetes de 15 g a 400 g y varillas largas de 19 pulgadas, para importadores y distribuidores. HS 3307.41.",
+    },
+    dhoop: {
+      title: "Exportador de copas y barritas de dhoop, India",
+      description:
+        "Copas de dhoop y barritas de dhoop sin bambú de Gujarat, India, para exportación: cajas de 12 copas y frascos de 100 g en Kasturi, Sandal, Guggal y más. Pida un presupuesto.",
+    },
   },
   region: "Gujarat, India",
   hours: "Abierto las 24 horas, todos los días, para pedidos y consultas",
@@ -113,8 +126,9 @@ const es: Dict = {
     ],
   },
   productsPage: {
-    title: "Productos",
-    description: "Varillas de incienso y dhoop fabricados en Gujarat, India, y exportados por Ankur Worldwide.",
+    title: "Varillas de incienso y dhoop para exportación",
+    description:
+      "Agarbatti y dhoop fabricados en Gujarat, India, para exportación: más de 30 fragancias en bolsas, bolsas con cierre, cajas y frascos. Pida un presupuesto.",
     h: { a: "Lo que", b: "exportamos." },
     intro: "Solo publicamos un producto cuando estamos listos para suministrarlo. El catálogo irá creciendo.",
     more: {

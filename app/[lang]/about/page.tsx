@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Arch, Mandala, Rings, Routes } from "@/components/art";
-import { Button, Gilt, PageHeader } from "@/components/ui";
+import { Button, Gilt, JsonLd, PageHeader } from "@/components/ui";
 import { type LangParams, page } from "@/content/i18n";
+import { breadcrumbs } from "@/lib/seo";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  const { t, alt } = await page(params);
-  return { title: t.about.title, description: t.about.description, alternates: alt("/about") };
+  const { t, meta } = await page(params);
+  return meta("/about", t.about.title, t.about.description);
 }
 
 const numerals = ["I", "II", "III", "IV"];
@@ -56,6 +57,7 @@ export default async function About({ params }: LangParams) {
           </div>
         </div>
       </section>
+      <JsonLd data={breadcrumbs([[t.nav.home, L("/")], [t.nav.about, L("/about")]])} />
     </>
   );
 }

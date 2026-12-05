@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Arch, Rings } from "@/components/art";
-import { Button, Gilt, ImageSlot, PageHeader, Section } from "@/components/ui";
+import { Button, Gilt, ImageSlot, JsonLd, PageHeader, Section } from "@/components/ui";
 import { type LangParams, page } from "@/content/i18n";
+import { breadcrumbs } from "@/lib/seo";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  const { t, alt } = await page(params);
-  return { title: t.group.title, description: t.group.description, alternates: alt("/group") };
+  const { t, meta } = await page(params);
+  return meta("/group", t.group.title, t.group.description);
 }
 
 export default async function Group({ params }: LangParams) {
@@ -45,6 +46,7 @@ export default async function Group({ params }: LangParams) {
           <Rings className="scroll-turn mx-auto w-full max-w-80 text-accent" />
         </div>
       </Section>
+      <JsonLd data={breadcrumbs([[t.nav.home, L("/")], [t.nav.group, L("/group")]])} />
     </>
   );
 }
