@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { IncenseBundle, Smoke } from "@/components/art";
 import { ScrollDemo } from "@/components/ScrollDemo";
 import { StickAnatomy } from "@/components/StickAnatomy";
-import { Button, Gilt, Section } from "@/components/ui";
+import { Button, Gilt, JsonLd, Section } from "@/components/ui";
 import { company } from "@/content/company";
 import { type LangParams, page } from "@/content/i18n";
 import { products } from "@/content/products";
@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 
 // Every statement on this page is either an owner-confirmed fact or a commitment about how we work.
 export default async function Home({ params }: LangParams) {
-  const { t, L } = await page(params);
+  const { lang, t, L } = await page(params);
   const h = t.home;
   const base = products[0]!;
   const product = { ...base, ...t.products[base.slug] };
@@ -185,6 +185,15 @@ export default async function Home({ params }: LangParams) {
             </details>
           ))}
         </div>
+        {/* The same questions and answers as structured data, for search engines and AI answer engines. */}
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            inLanguage: lang,
+            mainEntity: h.faq.items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          }}
+        />
       </Section>
 
       {/* Scroll-triggered demo of the inquiry form */}

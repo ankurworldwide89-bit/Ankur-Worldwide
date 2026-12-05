@@ -16,6 +16,9 @@ export const metadata: Metadata = seo({
 
 // The blog is in English only.
 export const dynamicParams = false;
+// Always a static file. Without this, the uncached blog fetch made the page static in some builds and
+// dynamic in others, so the two build passes disagreed and the CSP hash check failed at random.
+export const dynamic = "force-static";
 export const generateStaticParams = () => [{ lang: "en" }];
 
 export default async function Blog() {

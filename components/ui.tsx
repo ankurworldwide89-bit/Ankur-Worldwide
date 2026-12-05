@@ -82,13 +82,14 @@ export function PageHeader({ eyebrow, title, intro }: { eyebrow: string; title: 
 const ratios = { "4/5": "aspect-[4/5]", "3/2": "aspect-[3/2]" };
 
 // Fixed-ratio image slot, always a dark panel. Shows the photo from the manifest; until one exists, shows `fallback` art.
-export function ImageSlot({ name, priority, fallback }: { name: string; priority?: boolean; fallback: React.ReactNode }) {
+// `alt` overrides the English description in the manifest, for pages in other languages.
+export function ImageSlot({ name, priority, fallback, alt }: { name: string; priority?: boolean; fallback: React.ReactNode; alt?: string }) {
   const slot = images[name];
   if (!slot) throw new Error(`Unknown image slot "${name}" (see content/images/manifest.ts)`);
   return (
     <div data-tone="dark" className={`tilt-in relative overflow-hidden rounded-[2rem] border border-line bg-surface text-fg shadow-2xl ${ratios[slot.ratio]}`}>
       {slot.src ? (
-        <Image src={slot.src} alt={slot.alt} fill priority={priority} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+        <Image src={slot.src} alt={alt ?? slot.alt} fill priority={priority} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
       ) : (
         <>
           <div className="glow absolute inset-0 m-auto size-4/5" aria-hidden="true" />

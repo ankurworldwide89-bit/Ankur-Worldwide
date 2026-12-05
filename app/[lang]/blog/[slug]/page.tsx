@@ -11,6 +11,9 @@ type Props = { params: Promise<{ lang: string; slug: string }> };
 
 // One static page per published post, English only. New posts appear after the next rebuild.
 export const dynamicParams = false;
+// Always a static file. Without this, the uncached blog fetch made the page static in some builds and
+// dynamic in others, so the two build passes disagreed and the CSP hash check failed at random.
+export const dynamic = "force-static";
 export async function generateStaticParams({ params }: { params: { lang: string } }) {
   if (params.lang !== "en") return [];
   return (await getPosts()).map((p) => ({ slug: p.slug }));
@@ -53,7 +56,19 @@ export default async function BlogPost(props: Props) {
       <div className="prose-blog mt-12 border-t border-line pt-10">
         <Markdown source={p.body} />
       </div>
-      <div className="mt-16 rounded-[2rem] border border-line bg-surface p-8">
+      {/* About the author: who stands behind the post (facts from the About page). */}
+      <aside aria-label="About the author" className="mt-16 border-t border-line pt-10">
+        <p className="eyebrow">Written by</p>
+        <p className="display mt-4 text-3xl">{company.name}</p>
+        <p className="mt-3 max-w-2xl leading-relaxed text-muted">
+          The fourth generation of a Gujarat trading family that has traded for more than fifty years, led by {company.signatory}. We export incense
+          sticks (agarbatti) and dhoop made in Bagasara, Gujarat, to buyers worldwide.{" "}
+          <Link href="/about" className="text-accent underline underline-offset-4">
+            Our story
+          </Link>
+        </p>
+      </aside>
+      <div className="mt-12 rounded-[2rem] border border-line bg-surface p-8">
         <p className="display text-3xl">Looking for a supplier?</p>
         <p className="mt-3 text-muted">Tell us the product, quantity and destination country.</p>
         <div className="mt-6 flex flex-wrap gap-4">
@@ -75,7 +90,7 @@ export default async function BlogPost(props: Props) {
           mainEntityOfPage: `${company.url}/blog/${p.slug}`,
           inLanguage: "en",
           image: `${company.url}${ogImage.url}`,
-          author: { "@type": "Organization", "@id": `${company.url}/#organization`, name: company.name, url: company.url },
+          author: { "@type": "Organization", "@id": `${company.url}/#organization`, name: company.name, url: `${company.url}/about` },
           publisher: { "@type": "Organization", "@id": `${company.url}/#organization`, name: company.name, logo: { "@type": "ImageObject", url: logoUrl } },
         }}
       />

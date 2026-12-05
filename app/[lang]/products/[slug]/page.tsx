@@ -74,7 +74,7 @@ export default async function ProductPage(props: Props) {
 
         <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <ImageSlot name={p.image} priority fallback={<IncenseBundle className="absolute inset-0 size-full p-10" />} />
+            <ImageSlot name={p.image} alt={`${p.name} - ${company.name}`} priority fallback={<IncenseBundle className="absolute inset-0 size-full p-10" />} />
           </div>
           <div>
             <p className="eyebrow">{role}</p>
