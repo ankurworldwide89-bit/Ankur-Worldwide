@@ -12,13 +12,13 @@ export function HeroArt({ className }: Art) {
     <svg viewBox="0 0 400 720" fill="none" aria-hidden="true" className={className}>
       <defs>
         <linearGradient id="hero-smoke" gradientUnits="userSpaceOnUse" x1="0" y1="260" x2="0" y2="0">
-          <stop offset="0" stopColor="#d4a24c" stopOpacity="0.8" />
-          <stop offset="0.5" stopColor="#f6efe4" stopOpacity="0.4" />
-          <stop offset="1" stopColor="#f6efe4" stopOpacity="0" />
+          <stop offset="0" stopColor="#8a6a2a" stopOpacity="0.7" />
+          <stop offset="0.5" stopColor="#56473a" stopOpacity="0.35" />
+          <stop offset="1" stopColor="#56473a" stopOpacity="0" />
         </linearGradient>
         <radialGradient id="hero-glow">
-          <stop offset="0" stopColor="#d4a24c" stopOpacity="0.35" />
-          <stop offset="1" stopColor="#d4a24c" stopOpacity="0" />
+          <stop offset="0" stopColor="#fcf7ec" stopOpacity="0.6" />
+          <stop offset="1" stopColor="#fcf7ec" stopOpacity="0" />
         </radialGradient>
       </defs>
       <circle cx="200" cy="420" r="230" fill="url(#hero-glow)" />

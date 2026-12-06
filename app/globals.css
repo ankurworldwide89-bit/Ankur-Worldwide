@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
-/* Design tokens. The page is light by default; bands switch scheme with data-tone="light" | "sand" | "dark".
-   Contrast (WCAG): light fg 15.4:1, muted 6.6:1, accent 4.9:1 · sand fg 13.6:1, muted 6.4:1, accent 5.1:1
-   · dark fg 15.6:1, muted 8.3:1, accent 9.6:1. */
+/* Design tokens: Gir grass, black cotton soil and red earth (Amreli district, Saurashtra). The page is light by default;
+   bands switch scheme with data-tone="light" | "sand" (golden grass) | "dark" (soft soil brown).
+   Contrast (WCAG): light fg 12.3:1, muted 6.0:1, accent 6.7:1 · sand fg 9.5:1, muted 5.9:1, accent 6.1:1
+   · dark fg 8.9:1, muted 7.3:1, accent 6.1:1. */
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -12,49 +13,49 @@
   --color-accent: var(--accent);
   --color-action: var(--action);
   --color-action-fg: var(--action-fg);
-  --color-ember: #d4a24c;
+  --color-ember: #e3c47f;
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-body: var(--font-manrope), system-ui, sans-serif;
 }
 
 :root,
 [data-tone="light"] {
-  --bg: #f6efe4;
-  --surface: #fbf7f0;
-  --fg: #2a0f18;
-  --muted: #6e5a5e;
-  --line: #e3d3c2;
-  --accent: #7f5a18;
-  --action: #4a1426;
-  --action-fg: #f6efe4;
-  --logo-ink: #4a1426;
-  --logo-glow: #d4a24c;
+  --bg: #f6eedc;
+  --surface: #fcf7ec;
+  --fg: #33291f;
+  --muted: #66574a;
+  --line: #e2d3b6;
+  --accent: #8a3a22;
+  --action: #4e3e2f;
+  --action-fg: #f6eedc;
+  --logo-ink: #7e3420;
+  --logo-glow: #c49a45;
 }
 
 [data-tone="sand"] {
-  --bg: #f6efe4;
-  --surface: #fbf7f0;
-  --fg: #2a0f18;
-  --muted: #6e5a5e;
-  --line: #e3d3c2;
-  --accent: #7f5a18;
-  --action: #4a1426;
-  --action-fg: #f6efe4;
-  --logo-ink: #4a1426;
-  --logo-glow: #d4a24c;
+  --bg: #e6d1a0;
+  --surface: #efdfb9;
+  --fg: #33291f;
+  --muted: #56473a;
+  --line: #cdb683;
+  --accent: #7a321e;
+  --action: #4e3e2f;
+  --action-fg: #f6eedc;
+  --logo-ink: #7e3420;
+  --logo-glow: #8a6a2a;
 }
 
 [data-tone="dark"] {
-  --bg: #3a0f1e;
-  --surface: #4a1426;
-  --fg: #f6efe4;
-  --muted: #dcc6bb;
-  --line: #6b2a3d;
-  --accent: #d4a24c;
-  --action: #d4a24c;
-  --action-fg: #3a0f1e;
-  --logo-ink: #f6efe4;
-  --logo-glow: #d4a24c;
+  --bg: #4e3e2f;
+  --surface: #5c4a39;
+  --fg: #f6eedc;
+  --muted: #e6d8bc;
+  --line: #6f5c48;
+  --accent: #e3c47f;
+  --action: #e3c47f;
+  --action-fg: #33291f;
+  --logo-ink: #f6eedc;
+  --logo-glow: #e3c47f;
 }
 
 .logo-word {

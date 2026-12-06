@@ -17,8 +17,8 @@ export function GET() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#3a0f1e",
-          color: "#f6efe4",
+          background: "#4e3e2f",
+          color: "#f6eedc",
         }}
       >
         <div style={{ display: "flex", fontSize: 28, letterSpacing: 10 }}>
@@ -28,7 +28,7 @@ export function GET() {
         <div style={{ display: "flex", fontSize: 92, lineHeight: 1.05, maxWidth: 900 }}>
           From one shop counter to the world.
         </div>
-        <div style={{ display: "flex", fontSize: 24, letterSpacing: 6, color: "#d4a24c" }}>
+        <div style={{ display: "flex", fontSize: 24, letterSpacing: 6, color: "#e3c47f" }}>
           INCENSE STICKS · DHOOP · EXPORTED FROM GUJARAT, INDIA
         </div>
       </div>

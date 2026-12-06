@@ -33,8 +33,8 @@ export default async function Home({ params }: LangParams) {
   const first = items[0]!;
   return (
     <>
-      {/* Hero: the mark, with smoke rising, on royal maroon */}
-      <section data-tone="dark" className="hero relative overflow-hidden bg-bg text-fg">
+      {/* Hero: the mark, with smoke rising, on Gir grass gold */}
+      <section data-tone="sand" className="hero relative overflow-hidden bg-bg text-fg">
         <div className="hero-veil" aria-hidden="true" />
         <div className="relative mx-auto grid min-h-[calc(100svh-4.5rem)] max-w-7xl items-center gap-4 px-6 py-14 md:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:py-20">
           <div className="hero-copy">

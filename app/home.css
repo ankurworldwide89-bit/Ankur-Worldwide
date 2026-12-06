@@ -5,13 +5,13 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(60% 55% at 78% 62%, rgba(212, 162, 76, 0.16), transparent 70%),
-    linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.28));
+    radial-gradient(60% 55% at 78% 62%, rgba(252, 247, 236, 0.55), transparent 70%),
+    linear-gradient(180deg, transparent 55%, rgba(122, 50, 30, 0.08));
 }
 [dir="rtl"] .hero-veil {
   background:
-    radial-gradient(60% 55% at 22% 62%, rgba(212, 162, 76, 0.16), transparent 70%),
-    linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.28));
+    radial-gradient(60% 55% at 22% 62%, rgba(252, 247, 236, 0.55), transparent 70%),
+    linear-gradient(180deg, transparent 55%, rgba(122, 50, 30, 0.08));
 }
 
 /* The brand name set large and calligraphic, as decoration (the real heading is the h1 below it). */
@@ -71,7 +71,7 @@
 }
 .product-label {
   border: 1px solid var(--line);
-  box-shadow: 0 24px 48px -24px rgba(42, 15, 24, 0.55);
+  box-shadow: 0 24px 48px -24px rgba(51, 41, 31, 0.45);
 }
 
 /* Order steps: gold medallions on a joining line. */
