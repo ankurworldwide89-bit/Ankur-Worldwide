@@ -34,6 +34,7 @@ const es: Dict = {
     skip: "Ir al contenido",
     language: "Idioma",
     home: "Inicio",
+    whatsapp: "Escríbenos por WhatsApp",
   },
   footer: {
     tagline: { a: "Un mostrador. Cuatro generaciones.", b: "Ahora, el mundo." },
@@ -68,6 +69,8 @@ const es: Dict = {
       all: "Todos los productos",
       imports: "Las categorías de importación se anunciarán próximamente.",
     },
+    range: { eyebrow: "Lo que exportamos", h: { a: "Hecho en Gujarat,", b: "empacado para su mercado." }, p: "Fragancia, tamaño de varilla y empaque según sus especificaciones. Solo publicamos un producto cuando estamos listos para suministrarlo.", view: "Ver el producto" },
+    map: { eyebrow: "Adónde enviamos", h: { a: "Un pueblo de Gujarat.", b: "Todos los puertos." }, p: "Aceptamos consultas de todos los países y enviamos a su puerto de destino. Las condiciones de envío se acuerdan en su cotización.", origin: "Bagasara, Gujarat", note: "Las líneas muestran rutas de ejemplo, no una lista de clientes." },
     anatomy: { eyebrow: "Dentro de una varilla de incienso", h: { a: "Ábrala.", b: "Vea cómo funciona." } },
     why: {
       eyebrow: "Por qué nos eligen los compradores",

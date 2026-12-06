@@ -1,0 +1,288 @@
+/* ---------- Home page and the WhatsApp button. Layout first: everything reads with no motion at all. ---------- */
+
+/* Hero: a soft gold glow behind the mark and a darker floor. */
+.hero-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 55% at 78% 62%, rgba(212, 162, 76, 0.16), transparent 70%),
+    linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.28));
+}
+[dir="rtl"] .hero-veil {
+  background:
+    radial-gradient(60% 55% at 22% 62%, rgba(212, 162, 76, 0.16), transparent 70%),
+    linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.28));
+}
+
+/* The brand name set large and calligraphic, as decoration (the real heading is the h1 below it). */
+.hero-word {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(4.5rem, 12vw, 10.5rem);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+}
+.hero-word span {
+  display: block;
+  margin-top: 0.9rem;
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-style: normal;
+  font-size: 0.17em;
+  letter-spacing: 0.62em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* A thin line at the bottom of the hero inviting a scroll. */
+.hero-scroll {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  width: 1px;
+  height: 3.5rem;
+  background: linear-gradient(var(--accent), transparent);
+}
+
+/* Fact band icons */
+.fact-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--accent);
+}
+.fact-icon svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+/* Product cards: the label bar overlaps the picture. */
+.product-card .tilt-in {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.product-card:hover .tilt-in,
+.product-card:focus-visible .tilt-in {
+  transform: translateY(-0.5rem);
+}
+.product-label {
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 48px -24px rgba(42, 15, 24, 0.55);
+}
+
+/* Order steps: gold medallions on a joining line. */
+.steps {
+  position: relative;
+}
+.medallion {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow:
+    0 0 0 6px var(--bg),
+    0 0 0 7px var(--line);
+}
+.medallion svg {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.medallion-no {
+  position: absolute;
+  top: -0.35rem;
+  inset-inline-end: -0.35rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--action);
+  color: var(--action-fg);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+@media (min-width: 768px) {
+  .steps::before {
+    content: "";
+    position: absolute;
+    top: 3.25rem;
+    inset-inline: 3.25rem;
+    height: 1px;
+    background: var(--accent);
+    transform-origin: 0 50%;
+  }
+  [dir="rtl"] .steps::before {
+    transform-origin: 100% 50%;
+  }
+}
+
+/* World map */
+.world {
+  position: relative;
+}
+.map-dots {
+  stroke: var(--muted);
+  opacity: 0.38;
+}
+.map-routes path {
+  stroke: var(--accent);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.map-port {
+  fill: var(--accent);
+}
+.map-home {
+  fill: var(--accent);
+}
+.map-home-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 0.3;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.world-origin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.world-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+/* The mark drawn faintly behind the heritage text. */
+.heritage-mark {
+  opacity: 0.07;
+}
+
+/* Compliance card: a gold rule along the top, like a seal. */
+.seal {
+  border-top: 3px solid var(--accent);
+}
+
+/* WhatsApp, always within reach. */
+.wa-float {
+  position: fixed;
+  z-index: 50;
+  bottom: 1.25rem;
+  inset-inline-end: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 999px;
+  background: #1f7a4d;
+  color: #fff;
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease;
+}
+.wa-float:hover,
+.wa-float:focus-visible {
+  transform: scale(1.08);
+}
+
+/* Motion, only for visitors who have not asked for less. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * {
+    animation: hero-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-copy > :nth-child(2) {
+    animation-delay: 0.12s;
+  }
+  .hero-copy > :nth-child(3) {
+    animation-delay: 0.24s;
+  }
+  .hero-copy > :nth-child(4) {
+    animation-delay: 0.36s;
+  }
+  .hero-copy > :nth-child(5) {
+    animation-delay: 0.48s;
+  }
+  .hero-art {
+    animation: hero-art-in 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
+  @keyframes hero-art-in {
+    from {
+      opacity: 0;
+      transform: translateY(3rem) scale(0.96);
+    }
+  }
+  .hero-scroll {
+    animation: hero-scroll 2.4s ease-in-out infinite;
+    transform-origin: top;
+  }
+  @keyframes hero-scroll {
+    0% {
+      transform: scaleY(0);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+    100% {
+      transform: scaleY(1);
+      opacity: 0;
+    }
+  }
+  .map-home-ring {
+    animation: ping 2.6s ease-out infinite;
+  }
+  @keyframes ping {
+    from {
+      transform: scale(0.6);
+      opacity: 1;
+    }
+    to {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+
+  /* Scroll-driven: the step line and the map routes draw as they come into view. */
+  @supports (animation-timeline: view()) {
+    .steps::before {
+      animation: draw-line linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+    @keyframes draw-line {
+      from {
+        transform: scaleX(0);
+      }
+    }
+    .map-routes path {
+      animation: draw-route linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 50%;
+    }
+    @keyframes draw-route {
+      from {
+        stroke-dashoffset: 1;
+      }
+    }
+  }
+}

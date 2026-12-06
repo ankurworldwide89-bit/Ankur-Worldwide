@@ -34,6 +34,7 @@ const de: Dict = {
     skip: "Zum Inhalt springen",
     language: "Sprache",
     home: "Startseite",
+    whatsapp: "Per WhatsApp schreiben",
   },
   footer: {
     tagline: { a: "Eine Ladentheke. Vier Generationen.", b: "Jetzt die Welt." },
@@ -68,6 +69,8 @@ const de: Dict = {
       all: "Alle Produkte",
       imports: "Importkategorien werden noch bekannt gegeben.",
     },
+    range: { eyebrow: "Was wir exportieren", h: { a: "Hergestellt in Gujarat,", b: "verpackt für Ihren Markt." }, p: "Duft, Stäbchengröße und Verpackung nach Ihrer Vorgabe. Wir führen ein Produkt erst auf, wenn wir es liefern können.", view: "Zum Produkt" },
+    map: { eyebrow: "Wohin wir liefern", h: { a: "Eine Stadt in Gujarat.", b: "Jeder Hafen." }, p: "Wir nehmen Anfragen aus allen Ländern an und liefern bis zu Ihrem Zielhafen. Die Versandbedingungen werden in Ihrem Angebot vereinbart.", origin: "Bagasara, Gujarat", note: "Die Linien zeigen Beispielrouten, keine Kundenliste." },
     anatomy: { eyebrow: "Im Inneren eines Räucherstäbchens", h: { a: "Öffnen Sie es.", b: "Sehen Sie, wie es funktioniert." } },
     why: {
       eyebrow: "Warum Käufer uns wählen",

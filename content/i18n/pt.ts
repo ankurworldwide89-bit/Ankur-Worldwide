@@ -34,6 +34,7 @@ const pt: Dict = {
     skip: "Ir para o conteúdo",
     language: "Idioma",
     home: "Início",
+    whatsapp: "Fale conosco no WhatsApp",
   },
   footer: {
     tagline: { a: "Um balcão. Quatro gerações.", b: "Agora, o mundo." },
@@ -68,6 +69,8 @@ const pt: Dict = {
       all: "Todos os produtos",
       imports: "As categorias de importação serão anunciadas.",
     },
+    range: { eyebrow: "O que exportamos", h: { a: "Feito em Gujarat,", b: "embalado para o seu mercado." }, p: "Fragrância, tamanho do incenso e embalagem conforme sua especificação. Só listamos um produto quando estamos prontos para fornecê-lo.", view: "Ver o produto" },
+    map: { eyebrow: "Para onde enviamos", h: { a: "Uma cidade em Gujarat.", b: "Todos os portos." }, p: "Aceitamos consultas de todos os países e enviamos até o seu porto de destino. As condições de envio são acordadas na sua cotação.", origin: "Bagasara, Gujarat", note: "As linhas mostram rotas de exemplo, não uma lista de clientes." },
     anatomy: { eyebrow: "Por dentro de uma vareta de incenso", h: { a: "Abra-a.", b: "Veja como funciona." } },
     why: {
       eyebrow: "Por que os compradores nos escolhem",

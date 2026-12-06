@@ -8,7 +8,7 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
-function MarkPaths() {
+export function MarkPaths() {
   return (
     <>
       <path d="M96 44 C84 24 64 17 47 23 C57 41 80 49 96 44 Z" fill="var(--logo-glow)" />

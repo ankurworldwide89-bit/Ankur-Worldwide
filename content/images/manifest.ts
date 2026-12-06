@@ -7,5 +7,6 @@ type Slot = { alt: string; ratio: "4/5" | "3/2"; src?: StaticImageData };
 // and add `src: incense` to the slot below.
 export const images: Record<string, Slot> = {
   "incense-sticks": { alt: "Incense sticks exported by Ankur Worldwide", ratio: "4/5" },
+  dhoop: { alt: "Dhoop cups and dhoop sticks exported by Ankur Worldwide", ratio: "4/5" },
   store: { alt: "Ankur Novelty Store in Bagasara, Gujarat", ratio: "3/2" },
 };

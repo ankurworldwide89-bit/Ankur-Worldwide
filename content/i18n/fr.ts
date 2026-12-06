@@ -34,6 +34,7 @@ const fr: Dict = {
     skip: "Aller au contenu",
     language: "Langue",
     home: "Accueil",
+    whatsapp: "Écrivez-nous sur WhatsApp",
   },
   footer: {
     tagline: { a: "Un comptoir. Quatre générations.", b: "Aujourd'hui, le monde." },
@@ -68,6 +69,8 @@ const fr: Dict = {
       all: "Tous les produits",
       imports: "Les catégories d'importation seront annoncées.",
     },
+    range: { eyebrow: "Ce que nous exportons", h: { a: "Fabriqué au Gujarat,", b: "emballé pour votre marché." }, p: "Parfum, taille des bâtonnets et emballage selon votre cahier des charges. Nous ne publions un produit que lorsque nous sommes prêts à le fournir.", view: "Voir le produit" },
+    map: { eyebrow: "Où nous expédions", h: { a: "Une ville du Gujarat.", b: "Tous les ports." }, p: "Nous acceptons les demandes de tous les pays et expédions jusqu'à votre port de destination. Les conditions d'expédition sont fixées dans votre devis.", origin: "Bagasara, Gujarat", note: "Les lignes montrent des itinéraires d'exemple, pas une liste de clients." },
     anatomy: { eyebrow: "À l'intérieur d'un bâton d'encens", h: { a: "Ouvrez-le.", b: "Voyez comment il fonctionne." } },
     why: {
       eyebrow: "Pourquoi les acheteurs nous choisissent",

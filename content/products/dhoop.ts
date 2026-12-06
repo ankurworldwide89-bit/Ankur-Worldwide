@@ -20,5 +20,5 @@ export default {
     { name: "Dhoop cups", pack: "Box of 12 cups", items: ["Guggal", "Kalash", "Kasturi"] },
     { name: "Dhoop sticks", pack: "100 g jar", items: ["Kasturi", "Kapoor Gugal", "Sandal", "Netram", "Evoke", "Rose"] },
   ],
-  image: "incense-sticks",
+  image: "dhoop",
 } satisfies ProductInput;

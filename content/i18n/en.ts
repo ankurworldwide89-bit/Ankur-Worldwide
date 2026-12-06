@@ -34,6 +34,7 @@ const en = {
     skip: "Skip to content",
     language: "Language",
     home: "Home",
+    whatsapp: "Chat on WhatsApp",
   },
   footer: {
     tagline: { a: "One shop counter. Four generations.", b: "Now the world." },
@@ -68,6 +69,8 @@ const en = {
       all: "All products",
       imports: "Import categories will be announced.",
     },
+    range: { eyebrow: "What we export", h: { a: "Made in Gujarat,", b: "packed for your market." }, p: "Fragrance, stick size and packaging to your specification. We list a product only when we are ready to supply it.", view: "View the product" },
+    map: { eyebrow: "Where we ship", h: { a: "One town in Gujarat.", b: "Every port." }, p: "We accept inquiries from every country and ship to your destination port. Shipping terms are agreed in your quotation.", origin: "Bagasara, Gujarat", note: "Lines show example routes, not a list of customers." },
     anatomy: { eyebrow: "Inside an incense stick", h: { a: "Open it up.", b: "See how it works." } },
     why: {
       eyebrow: "Why buyers choose us",
