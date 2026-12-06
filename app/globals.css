@@ -78,9 +78,8 @@ html {
   text-wrap: balance;
 }
 
-/* Emphasis inside headlines: italic in the accent colour. */
+/* Emphasis inside headlines: the accent colour, upright. */
 .gilt {
-  font-style: italic;
   color: var(--accent);
 }
 

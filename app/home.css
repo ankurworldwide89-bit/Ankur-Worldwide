@@ -1,53 +1,8 @@
 /* ---------- Home page and the WhatsApp button. Layout first: everything reads with no motion at all. ---------- */
 
-/* Hero: a soft gold glow behind the mark and a darker floor. */
-.hero-veil {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(60% 55% at 78% 62%, rgba(252, 247, 236, 0.55), transparent 70%),
-    linear-gradient(180deg, transparent 55%, rgba(122, 50, 30, 0.08));
-}
-[dir="rtl"] .hero-veil {
-  background:
-    radial-gradient(60% 55% at 22% 62%, rgba(252, 247, 236, 0.55), transparent 70%),
-    linear-gradient(180deg, transparent 55%, rgba(122, 50, 30, 0.08));
-}
-
-/* The brand name set large and calligraphic, as decoration (the real heading is the h1 below it). */
-.hero-word {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 500;
-  font-size: clamp(4.5rem, 12vw, 10.5rem);
-  line-height: 0.8;
-  letter-spacing: -0.03em;
-  color: var(--fg);
-}
-.hero-word span {
-  display: block;
-  margin-top: 0.9rem;
-  font-family: var(--font-marcellus), Georgia, serif;
-  font-style: normal;
-  font-size: 0.17em;
-  letter-spacing: 0.62em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-/* A thin line at the bottom of the hero inviting a scroll. */
-.hero-scroll {
-  position: absolute;
-  bottom: 1.5rem;
-  left: 50%;
-  width: 1px;
-  height: 3.5rem;
-  background: linear-gradient(var(--accent), transparent);
-}
-
 /* Fact band icons */
 .fact-icon {
-  display: inline-grid;
+  display: grid;
   place-items: center;
   flex-shrink: 0;
   width: 3.25rem;
@@ -61,17 +16,13 @@
   height: 1.6rem;
 }
 
-/* Product cards: the label bar overlaps the picture. */
+/* Product cards */
 .product-card .tilt-in {
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .product-card:hover .tilt-in,
 .product-card:focus-visible .tilt-in {
   transform: translateY(-0.5rem);
-}
-.product-label {
-  border: 1px solid var(--line);
-  box-shadow: 0 24px 48px -24px rgba(51, 41, 31, 0.45);
 }
 
 /* Order steps: gold medallions on a joining line. */
@@ -115,7 +66,7 @@
     content: "";
     position: absolute;
     top: 3.25rem;
-    inset-inline: 3.25rem;
+    inset-inline: 10%;
     height: 1px;
     background: var(--accent);
     transform-origin: 0 50%;
@@ -131,7 +82,7 @@
 }
 .map-dots {
   stroke: var(--muted);
-  opacity: 0.38;
+  opacity: 0.3;
 }
 .map-routes path {
   stroke: var(--accent);
@@ -169,14 +120,9 @@
   background: var(--accent);
 }
 
-/* The mark drawn faintly behind the heritage text. */
-.heritage-mark {
-  opacity: 0.07;
-}
-
-/* Compliance card: a gold rule along the top, like a seal. */
-.seal {
-  border-top: 3px solid var(--accent);
+/* Story card: the mark on soil brown. */
+.story-card {
+  border: 1px solid var(--line);
 }
 
 /* WhatsApp, always within reach. */
@@ -230,22 +176,6 @@
     from {
       opacity: 0;
       transform: translateY(3rem) scale(0.96);
-    }
-  }
-  .hero-scroll {
-    animation: hero-scroll 2.4s ease-in-out infinite;
-    transform-origin: top;
-  }
-  @keyframes hero-scroll {
-    0% {
-      transform: scaleY(0);
-    }
-    50% {
-      transform: scaleY(1);
-    }
-    100% {
-      transform: scaleY(1);
-      opacity: 0;
     }
   }
   .map-home-ring {
