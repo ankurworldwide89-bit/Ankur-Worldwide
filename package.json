@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/csp.mjs && next build && node scripts/csp.mjs --check",
+    "build": "node scripts/fetch-posts.mjs && next build && node scripts/csp.mjs && next build && node scripts/csp.mjs --check",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
