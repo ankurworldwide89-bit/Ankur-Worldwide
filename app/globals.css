@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
-/* Design tokens: Gir grass, black cotton soil and red earth (Amreli district, Saurashtra). The page is light by default;
-   bands switch scheme with data-tone="light" | "sand" (golden grass) | "dark" (soft soil brown).
-   Contrast (WCAG): light fg 12.3:1, muted 6.0:1, accent 6.7:1 · sand fg 9.5:1, muted 5.9:1, accent 6.1:1
-   · dark fg 8.9:1, muted 7.3:1, accent 6.1:1. */
+/* Design tokens: deep navy, warm gold, cream and white. The page is light by default;
+   bands switch scheme with data-tone="light" | "sand" | "dark" (navy).
+   Contrast (WCAG): light fg 14.5:1, muted 5.9:1, accent 4.6:1 · sand fg 13.4:1, muted 5.8:1, accent 4.5:1
+   · dark fg 15.4:1, muted 10.3:1, accent 7.6:1 · buttons (navy on gold) 6.9:1. */
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -13,49 +13,49 @@
   --color-accent: var(--accent);
   --color-action: var(--action);
   --color-action-fg: var(--action-fg);
-  --color-ember: #e3c47f;
+  --color-ember: #c9a45c;
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-body: var(--font-manrope), system-ui, sans-serif;
 }
 
 :root,
 [data-tone="light"] {
-  --bg: #f6eedc;
-  --surface: #fcf7ec;
-  --fg: #33291f;
-  --muted: #66574a;
-  --line: #e2d3b6;
-  --accent: #8a3a22;
-  --action: #4e3e2f;
-  --action-fg: #f6eedc;
-  --logo-ink: #7e3420;
-  --logo-glow: #c49a45;
+  --bg: #fcf8f1;
+  --surface: #ffffff;
+  --fg: #13234a;
+  --muted: #56607a;
+  --line: #e9e1d2;
+  --accent: #8a6827;
+  --action: #c9a45c;
+  --action-fg: #13234a;
+  --logo-ink: #13234a;
+  --logo-glow: #b8913f;
 }
 
 [data-tone="sand"] {
-  --bg: #e6d1a0;
-  --surface: #efdfb9;
-  --fg: #33291f;
-  --muted: #56473a;
-  --line: #cdb683;
-  --accent: #7a321e;
-  --action: #4e3e2f;
-  --action-fg: #f6eedc;
-  --logo-ink: #7e3420;
-  --logo-glow: #8a6a2a;
+  --bg: #f6efe2;
+  --surface: #fcf8f1;
+  --fg: #13234a;
+  --muted: #525c75;
+  --line: #e0d5c1;
+  --accent: #8a6827;
+  --action: #c9a45c;
+  --action-fg: #13234a;
+  --logo-ink: #13234a;
+  --logo-glow: #b8913f;
 }
 
 [data-tone="dark"] {
-  --bg: #4e3e2f;
-  --surface: #5c4a39;
-  --fg: #f6eedc;
-  --muted: #e6d8bc;
-  --line: #6f5c48;
-  --accent: #e3c47f;
-  --action: #e3c47f;
-  --action-fg: #33291f;
-  --logo-ink: #f6eedc;
-  --logo-glow: #e3c47f;
+  --bg: #0f1f40;
+  --surface: #172a52;
+  --fg: #fcf8f1;
+  --muted: #c6cedd;
+  --line: #2a3d66;
+  --accent: #d0ad66;
+  --action: #c9a45c;
+  --action-fg: #0f1f40;
+  --logo-ink: #fcf8f1;
+  --logo-glow: #c9a45c;
 }
 
 .logo-word {

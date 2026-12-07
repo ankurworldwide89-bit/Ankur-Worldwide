@@ -245,7 +245,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  box-shadow: 0 14px 28px -14px rgba(51, 41, 31, 0.6);
+  box-shadow: 0 14px 28px -14px rgba(15, 31, 64, 0.55);
 }
 .pill {
   display: inline-block;
