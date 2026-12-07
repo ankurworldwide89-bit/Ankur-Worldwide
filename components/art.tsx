@@ -9,7 +9,7 @@ export function Smoke({ className }: Art) {
     <svg viewBox="0 0 400 800" fill="none" aria-hidden="true" className={className}>
       <defs>
         <linearGradient id="smoke-fade" gradientUnits="userSpaceOnUse" x1="0" y1="560" x2="0" y2="0">
-          <stop offset="0" stopColor="#e2b25c" stopOpacity="0.95" />
+          <stop offset="0" stopColor="#d98638" stopOpacity="0.95" />
           <stop offset="0.45" stopColor="#f4ecdf" stopOpacity="0.5" />
           <stop offset="1" stopColor="#f4ecdf" stopOpacity="0" />
         </linearGradient>
@@ -46,13 +46,13 @@ export function IncenseBundle({ className }: Art) {
           <g key={i} strokeLinecap="round">
             <path d={`M${mid.x} ${mid.y} ${base.x} ${base.y}`} stroke="#c9a66b" strokeWidth="2" />
             <path d={`M${top.x} ${top.y} ${mid.x} ${mid.y}`} stroke="#6b4a2c" strokeWidth="6" />
-            <path d={`M${top.x} ${top.y} ${mid.x} ${mid.y}`} stroke="#e2b25c" strokeOpacity="0.25" strokeWidth="1.5" />
+            <path d={`M${top.x} ${top.y} ${mid.x} ${mid.y}`} stroke="#d98638" strokeOpacity="0.25" strokeWidth="1.5" />
             <circle className="ember" cx={top.x} cy={top.y} r="3.5" fill="#ffb347" />
           </g>
         );
       })}
-      <rect x="166" y="352" width="68" height="26" rx="4" fill="#120d0b" stroke="#e2b25c" strokeWidth="1.5" />
-      <path d="M176 365h48" stroke="#e2b25c" strokeWidth="1" strokeDasharray="2 4" />
+      <rect x="166" y="352" width="68" height="26" rx="4" fill="#13241d" stroke="#d98638" strokeWidth="1.5" />
+      <path d="M176 365h48" stroke="#d98638" strokeWidth="1" strokeDasharray="2 4" />
     </svg>
   );
 }
