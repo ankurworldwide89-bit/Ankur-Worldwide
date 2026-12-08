@@ -13,7 +13,7 @@ export function MarkPaths() {
     <>
       <path d="M96 44 C84 24 64 17 47 23 C57 41 80 49 96 44 Z" fill="var(--logo-glow)" />
       <path d="M104 44 C112 22 131 11 153 13 C147 34 125 48 104 44 Z" fill="var(--logo-glow)" />
-      <path d="M100 106 C113 94 113 80 100 72 C87 64 85 54 96 44 M100 106 C87 94 87 80 100 72 C113 64 115 54 104 44" fill="none" stroke="var(--logo-glow)" strokeWidth="8" strokeLinecap="round" />
+      <path d="M100 106 V44" fill="none" stroke="var(--logo-glow)" strokeWidth="8" strokeLinecap="round" />
       <path d="M100 121 C104 121 106 125 108 130 L146 222 C148 228 145 232 139 232 L61 232 C55 232 52 228 54 222 L92 130 C94 125 96 121 100 121 Z" fill="var(--logo-ink)" />
       <g fill="none" stroke="var(--bg)" strokeWidth="6">
         <circle cx="100" cy="201" r="24" />
