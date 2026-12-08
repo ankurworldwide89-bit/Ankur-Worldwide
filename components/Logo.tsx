@@ -1,4 +1,4 @@
-// The only place the logo is defined (mark: a dhoop cone shaped like an A, a globe inside, smoke rising into a sprout).
+// The only place the logo is defined (mark: a dhoop cone shaped like an A, its stem rising into a sprout).
 // Colours come from CSS variables, so it works on light and dark backgrounds. Fixed-colour files: public/brand/.
 export function LogoMark({ className }: { className?: string }) {
   return (
@@ -15,11 +15,7 @@ export function MarkPaths() {
       <path d="M104 44 C112 22 131 11 153 13 C147 34 125 48 104 44 Z" fill="var(--logo-glow)" />
       <path d="M100 106 V44" fill="none" stroke="var(--logo-glow)" strokeWidth="8" strokeLinecap="round" />
       <path d="M100 121 C104 121 106 125 108 130 L146 222 C148 228 145 232 139 232 L61 232 C55 232 52 228 54 222 L92 130 C94 125 96 121 100 121 Z" fill="var(--logo-ink)" />
-      <g fill="none" stroke="var(--bg)" strokeWidth="6">
-        <circle cx="100" cy="201" r="24" />
-        <ellipse cx="100" cy="201" rx="10" ry="24" />
-        <line x1="50" y1="201" x2="150" y2="201" />
-      </g>
+      <path d="M100 160 L113 190 H87 Z M83 206 H117 L126 234 H74 Z" fill="var(--bg)" />
       <circle cx="100" cy="116" r="14" fill="var(--logo-glow)" opacity="0.22" />
       <circle cx="100" cy="116" r="7.5" fill="var(--logo-glow)" />
     </>
