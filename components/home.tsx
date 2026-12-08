@@ -86,20 +86,35 @@ export function WorldMap({ origin, className }: { origin: string; className?: st
     const my = Math.min(home.y, to.y) - Math.abs(to.x - home.x) * 0.22 - 2;
     return { to, d: `M${home.x.toFixed(1)} ${home.y.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${to.x.toFixed(1)} ${to.y.toFixed(1)}` };
   });
-  return (
-    <svg viewBox={`-2 -8 ${width + 4} ${height + 10}`} role="img" aria-label={origin} className={className}>
-      <path d={dots} className="map-dots" strokeWidth="0.55" strokeLinecap="round" />
-      <g className="map-routes" fill="none" strokeWidth="0.35" strokeLinecap="round">
-        {routes.map((r) => (
-          <path key={r.d} pathLength="1" d={r.d} />
-        ))}
-      </g>
+  const viewBox = `-2 -8 ${width + 4} ${height + 10}`;
+  const lines = (
+    <g className="map-routes" fill="none" strokeWidth="0.35" strokeLinecap="round">
       {routes.map((r) => (
-        <circle key={`${r.to.x}-${r.to.y}`} cx={r.to.x} cy={r.to.y} r="0.8" className="map-port" />
+        <path key={r.d} pathLength="1" d={r.d} />
       ))}
-      <circle cx={home.x} cy={home.y} r="2.6" className="map-home-ring" />
-      <circle cx={home.x} cy={home.y} r="1.2" className="map-home" />
-    </svg>
+    </g>
+  );
+  const ports = routes.map((r) => <circle key={`${r.to.x}-${r.to.y}`} cx={r.to.x} cy={r.to.y} r="0.8" className="map-port" />);
+  return (
+    <>
+      <svg viewBox={viewBox} role="img" aria-label={origin} className={className}>
+        <g className="map-dots">
+          <path id="map-dots" d={dots} strokeWidth="0.55" strokeLinecap="round" />
+        </g>
+        {lines}
+        {ports}
+        <circle cx={home.x} cy={home.y} r="2.6" className="map-home-ring" />
+        <circle cx={home.x} cy={home.y} r="1.2" className="map-home" />
+      </svg>
+      {/* Spotlight: a brighter copy that shows only around the mouse (app/effects.css, .map-lit). */}
+      <div className="map-lit" aria-hidden="true">
+        <svg viewBox={viewBox} className="size-full">
+          <use href="#map-dots" className="map-dots-lit" />
+          {lines}
+          {ports}
+        </svg>
+      </div>
+    </>
   );
 }
 
@@ -116,7 +131,7 @@ export function WhatsAppIcon({ className }: Art) {
 
 export function WhatsAppFloat({ label }: { label: string }) {
   return (
-    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="wa-float">
+    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="wa-float" data-magnetic data-ripple>
       <WhatsAppIcon className="size-7" />
     </a>
   );

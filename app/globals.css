@@ -18,9 +18,21 @@
   --font-body: var(--font-manrope), system-ui, sans-serif;
 }
 
+/* The two light backgrounds, registered so the sunset scroll (app/effects.css) can warm them smoothly. */
+@property --sun-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #faf7f0;
+}
+@property --sun-sand {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f0e8da;
+}
+
 :root,
 [data-tone="light"] {
-  --bg: #faf7f0;
+  --bg: var(--sun-light);
   --surface: #ffffff;
   --fg: #13241d;
   --muted: #485750;
@@ -33,7 +45,7 @@
 }
 
 [data-tone="sand"] {
-  --bg: #f0e8da;
+  --bg: var(--sun-sand);
   --surface: #faf7f0;
   --fg: #13241d;
   --muted: #45534c;

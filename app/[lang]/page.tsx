@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IncenseBundle } from "@/components/art";
+import { SplitFlap } from "@/components/effects";
 import { FactIcons, HeroArt, StepIcons, WhatsAppIcon, WorldMap, whatsappUrl } from "@/components/home";
 import { LogoMark } from "@/components/Logo";
 import { Button, Gilt, ImageSlot, JsonLd } from "@/components/ui";
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 
 function WhatsAppButton({ label }: { label: string }) {
   return (
-    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn-line">
+    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn-line" data-magnetic>
       <WhatsAppIcon className="size-4" />
       {label}
     </a>
@@ -65,7 +66,7 @@ export default async function Home({ params }: LangParams) {
             <Gilt h={h.h} />
           </h1>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link href={L("/contact")} className="btn btn-solid">
+            <Link href={L("/contact")} className="btn btn-solid" data-magnetic>
               {t.nav.inquire}
             </Link>
             <WhatsAppButton label={t.nav.whatsapp} />
@@ -98,7 +99,7 @@ export default async function Home({ params }: LangParams) {
             <div key={f.big} className="px-3 text-center">
               <span className="fact-icon mx-auto">{FactIcons[i % FactIcons.length]}</span>
               <dt className="display mt-3 text-2xl font-semibold text-accent md:text-3xl">
-                {f.big} {f.small}
+                <SplitFlap text={f.big} /> {f.small}
               </dt>
               <dd className="mx-auto mt-2 max-w-[15rem] text-sm leading-relaxed text-muted">{f.line}</dd>
             </div>
@@ -112,7 +113,7 @@ export default async function Home({ params }: LangParams) {
         <ul className="mx-auto mt-14 grid max-w-4xl gap-x-8 gap-y-12 md:grid-cols-2">
           {items.map((p) => (
             <li key={p.slug}>
-              <Link href={L(`/products/${p.slug}`)} className="product-card group block">
+              <Link href={L(`/products/${p.slug}`)} className="product-card group block" data-ripple>
                 <ImageSlot
                   name={p.image}
                   alt={p.name}
@@ -255,7 +256,7 @@ export default async function Home({ params }: LangParams) {
           </h2>
           <p className="mx-auto mt-4 max-w-md text-muted">{h.cta.p}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href={L("/contact")} className="btn btn-solid">
+            <Link href={L("/contact")} className="btn btn-solid" data-magnetic>
               {t.nav.inquire}
             </Link>
             <WhatsAppButton label={t.nav.whatsapp} />

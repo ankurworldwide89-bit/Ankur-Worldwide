@@ -87,7 +87,7 @@ export function ImageSlot({ name, priority, fallback, alt }: { name: string; pri
   const slot = images[name];
   if (!slot) throw new Error(`Unknown image slot "${name}" (see content/images/manifest.ts)`);
   return (
-    <div data-tone="dark" className={`tilt-in relative overflow-hidden rounded-[2rem] border border-line bg-surface text-fg shadow-2xl ${ratios[slot.ratio]}`}>
+    <div data-tone="dark" data-ripple-host className={`tilt-in relative overflow-hidden rounded-[2rem] border border-line bg-surface text-fg shadow-2xl ${ratios[slot.ratio]}`}>
       {slot.src ? (
         <Image src={slot.src} alt={alt ?? slot.alt} fill priority={priority} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
       ) : (

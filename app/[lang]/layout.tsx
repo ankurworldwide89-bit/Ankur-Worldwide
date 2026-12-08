@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Footer, Nav } from "@/components/chrome";
+import { Effects } from "@/components/effects";
 import { WhatsAppFloat } from "@/components/home";
 import { JsonLd } from "@/components/ui";
 import { company } from "@/content/company";
@@ -11,6 +12,7 @@ import { fontClasses } from "../fonts";
 import "../globals.css";
 import "../scroll-effects.css";
 import "../home.css";
+import "../effects.css";
 
 type Props = { children: React.ReactNode; params: Promise<{ lang: string }> };
 
@@ -47,6 +49,7 @@ export default async function RootLayout({ children, params }: Props) {
         <main id="main">{children}</main>
         <Footer lang={lang} t={t} />
         <WhatsAppFloat label={t.nav.whatsapp} />
+        <Effects />
         {/* Vercel Web Analytics: cookieless, served from our own domain. Only exists on Vercel. */}
         {process.env.VERCEL && <script defer src="/_vercel/insights/script.js" />}
         <JsonLd

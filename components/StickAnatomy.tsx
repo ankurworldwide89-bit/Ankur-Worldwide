@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Dict } from "@/content/i18n/en";
 
 // One click takes the stick apart in 3D: the three layers separate and a cross-section shows the inside.
@@ -9,9 +9,30 @@ import type { Dict } from "@/content/i18n/en";
 // All geometry and motion is in globals.css (".anatomy"), because the site's security policy forbids inline styles.
 export function StickAnatomy({ t, compact }: { t: Dict["anatomy"]; compact?: boolean }) {
   const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const touched = useRef(false);
+  // Exploded view: the full version comes apart by itself the first time it is mostly on screen,
+  // unless the visitor has already tapped it or asked for reduced motion.
+  useEffect(() => {
+    const el = ref.current;
+    if (compact || !el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        io.disconnect();
+        if (!touched.current) setOpen(true);
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [compact]);
   return (
-    <div className={compact ? "anatomy anatomy-hero" : "anatomy anatomy-full"} data-open={open} dir="ltr">
-      <button type="button" className="anatomy-stage" aria-pressed={open} aria-label={open ? t.ariaClose : t.ariaOpen} onClick={() => setOpen(!open)}>
+    <div ref={ref} className={compact ? "anatomy anatomy-hero" : "anatomy anatomy-full"} data-open={open} dir="ltr">
+      <button type="button" className="anatomy-stage" aria-pressed={open} aria-label={open ? t.ariaClose : t.ariaOpen} onClick={() => {
+          touched.current = true;
+          setOpen(!open);
+        }}>
         <span className="stick-spin" aria-hidden="true">
           <span className="stick3d">
           <span className="layer core">
