@@ -14,7 +14,8 @@ export function LangSwitch({ lang, label }: { lang: Locale; label: string }) {
 
   return (
     <details className="relative">
-      <summary aria-label={label} className="cursor-pointer rounded-full border border-fg/30 px-3 py-2 text-xs font-bold uppercase tracking-[0.14em]">
+      <summary className="cursor-pointer rounded-full border border-fg/30 px-3 py-2 text-xs font-bold uppercase tracking-[0.14em]">
+        <span className="sr-only">{label}: </span>
         {lang}
       </summary>
       <ul className="absolute end-0 top-full z-50 mt-2 w-44 rounded-2xl border border-line bg-surface p-2 shadow-xl">

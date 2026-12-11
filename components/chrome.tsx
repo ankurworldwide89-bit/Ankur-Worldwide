@@ -89,7 +89,7 @@ export function Footer({ lang, t }: Props) {
           <p className="text-muted">{company.address ?? t.region}</p>
         </div>
       </div>
-      <p aria-hidden="true" className="display outline-text reveal select-none whitespace-nowrap text-center text-[15vw] leading-none opacity-50">
+      <p aria-hidden="true" className="display outline-text reveal select-none whitespace-nowrap text-center text-[15vw] leading-none opacity-60">
         Ankur Worldwide
       </p>
       <p className="mx-auto max-w-7xl px-6 py-8 text-xs text-muted md:px-10">

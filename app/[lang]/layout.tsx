@@ -50,8 +50,10 @@ export default async function RootLayout({ children, params }: Props) {
         <Footer lang={lang} t={t} />
         <WhatsAppFloat label={t.nav.whatsapp} />
         <Effects />
-        {/* Vercel Web Analytics: cookieless, served from our own domain. Only exists on Vercel. */}
-        {process.env.VERCEL && <script defer src="/_vercel/insights/script.js" />}
+        {/* Vercel Web Analytics is cookieless and served from our own domain, but the project must turn it
+            on first (Project → Analytics → Web Analytics). Until then /_vercel/insights/script.js is a 404
+            and logs a console error on every page, so the tag stays out: */}
+        {/* <script defer src="/_vercel/insights/script.js" /> */}
         <JsonLd
           data={{
             "@context": "https://schema.org",

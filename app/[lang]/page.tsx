@@ -97,9 +97,11 @@ export default async function Home({ params }: LangParams) {
         <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-y-10 px-6 py-14 md:px-10 lg:grid-cols-4">
           {h.facts.map((f, i) => (
             <div key={f.big} className="px-3 text-center">
-              <span className="fact-icon mx-auto">{FactIcons[i % FactIcons.length]}</span>
-              <dt className="display mt-3 text-2xl font-semibold text-accent md:text-3xl">
-                <SplitFlap text={f.big} /> {f.small}
+              <dt className="display text-2xl font-semibold text-accent md:text-3xl">
+                <span className="fact-icon mx-auto">{FactIcons[i % FactIcons.length]}</span>
+                <span className="mt-3 block">
+                  <SplitFlap text={f.big} /> {f.small}
+                </span>
               </dt>
               <dd className="mx-auto mt-2 max-w-[15rem] text-sm leading-relaxed text-muted">{f.line}</dd>
             </div>
