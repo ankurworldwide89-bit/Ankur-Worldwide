@@ -21,7 +21,9 @@ export function Nav({ lang, t }: Props) {
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/85 backdrop-blur-md">
       <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 sm:px-6 md:px-10">
-        <Link href={href(lang, "/")} dir="ltr" className="shrink-0">
+        {/* No prefetch: the root is rewritten to /en and Vercel cannot serve its segment prefetch, which 404s.
+            Clicking still navigates normally. */}
+        <Link href={href(lang, "/")} prefetch={false} dir="ltr" className="shrink-0">
           <Logo className="h-9 w-auto sm:h-10 md:h-11" />
         </Link>
         <div className="flex items-center gap-2 sm:gap-4 lg:gap-7">
